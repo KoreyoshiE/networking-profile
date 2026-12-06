@@ -3,34 +3,182 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A research and software profile for Han Che.">
-  <title>Han Che | Data science and software</title>
-  <link href="style.css" rel="stylesheet">
+  <meta name="theme-color" content="#141b23">
+  <meta name="description" content="Somewhere on Film is an original pixel-art photography world by Han Che. Explore the coast with Mira and keep the moments you find.">
+  <title>Somewhere on Film — Han Che</title>
+  <link rel="icon" href="ui/favicon.png" type="image/png">
+  <link rel="stylesheet" href="style.css?v=film1">
+  <script type="module" src="game.js?v=film1"></script>
 </head>
 <body>
-  <header class="wrap">
-    <a class="name" href="./">Han Che</a>
-    <a href="https://github.com/KoreyoshiE">GitHub</a>
+  <a class="skip-link" href="#explore">Skip to the world</a>
+  <header class="masthead shell">
+    <a class="wordmark" href="./" aria-label="Somewhere on Film home">
+      <span class="mark" aria-hidden="true"><i class="icon i-camera"></i></span>
+      <span>Somewhere on Film</span>
+    </a>
+    <div class="masthead-tools">
+      <button type="button" class="utility" data-action="mute" aria-pressed="false">
+        <i class="icon i-speaker" aria-hidden="true"></i><span class="sound-label-off">Sound off</span><span class="sound-label-on">Sound on</span>
+      </button>
+      <button type="button" class="utility author-link" data-action="about">About</button>
+    </div>
   </header>
-  <main class="wrap">
-    <section class="intro" aria-labelledby="title">
-      <p class="meta">Data science undergraduate</p>
-      <h1 id="title">Han Che</h1>
-      <p class="intro-text">I study atmospheric data and machine learning, and build software that makes research easier to reproduce.</p>
-      <a href="https://koreyoshie.github.io/">Visit my personal homepage <span aria-hidden="true">↗</span></a>
+
+  <main class="shell" id="explore">
+    <section class="opening" aria-labelledby="title">
+      <div>
+        <p class="attribution"><span aria-hidden="true" class="tiny-star">✦</span> An interactive world by Han Che</p>
+        <h1 id="title">Somewhere on Film<span>.</span></h1>
+      </div>
+      <p class="premise">Follow Mira along the coast. Find a place to stand, wait for the light and keep what you see.</p>
     </section>
-    <section aria-labelledby="work">
-      <h2 id="work">Selected work</h2>
-      <article>
-        <div><h3>Greenhouse gas observations</h3><p>Data quality and reproducible processing for long-term CO₂ and CH₄ records.</p></div>
-        <a href="https://koreyoshie.github.io/research/wdcgg/">Read the project <span aria-hidden="true">↗</span></a>
-      </article>
-      <article>
-        <div><h3>Shanghai ozone modelling</h3><p>Weather typing and out-of-year ozone prediction, with attention to seasonal coverage.</p></div>
-        <a href="https://koreyoshie.github.io/research/shanghai-ozone/">Read the study <span aria-hidden="true">↗</span></a>
-      </article>
-    </section>
+
+    <div class="workbench">
+      <section class="camera-panel" aria-label="Interactive world">
+        <div class="film-top">
+          <p class="film-location"><i class="icon i-map" aria-hidden="true"></i><span id="scene-label">Coast District / Overlook</span></p>
+          <span class="frame-conditions"><span id="weather">Sea breeze</span><time class="frame-clock" id="clock">18:42</time></span>
+        </div>
+        <figure class="world-frame">
+          <div class="stage">
+            <canvas id="world" width="384" height="216" tabindex="0" aria-label="Pixel-art scene. Use arrow keys to move Mira, or to frame the photograph when the camera is open.">
+              Your browser needs canvas support to display the world.
+            </canvas>
+            <div class="frame-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div id="finder" class="finder" aria-hidden="true" hidden>
+              <i></i><i></i><i></i><i></i><span></span>
+            </div>
+            <p id="finder-hint" class="finder-hint" hidden>Drag to frame the picture</p>
+            <p id="finder-subject" class="finder-subject">Move the frame to compose</p>
+          </div>
+          <figcaption class="film-caption">
+            <span><span class="film-dot" aria-hidden="true"></span><span id="place-name">Driftwood Loft</span></span>
+            <span id="place-note">Above the tide line</span>
+          </figcaption>
+        </figure>
+
+        <nav class="controls" aria-label="Explore the world">
+          <button class="action action-primary" type="button" data-action="camera" aria-pressed="false">
+            <i class="icon i-camera" aria-hidden="true"></i><span>Viewfinder</span><kbd aria-hidden="true">C</kbd>
+          </button>
+          <button class="action" type="button" data-action="map">
+            <i class="icon i-map" aria-hidden="true"></i><span>Travel</span>
+          </button>
+          <button class="action" type="button" data-action="journal">
+            <i class="icon i-journal" aria-hidden="true"></i><span>Journal</span>
+            <span id="journal-count" class="journal-count" aria-label="Photo count">0</span>
+          </button>
+          <button class="action" type="button" data-destination="home" hidden>
+            <i class="icon i-home" aria-hidden="true"></i><span>Return to Loft</span>
+          </button>
+        </nav>
+        <div class="camera-tools" id="camera-tools" aria-label="Camera controls" hidden>
+          <div class="control-group" aria-label="Zoom controls">
+            <button class="action square" type="button" data-action="zoomout" aria-label="Zoom out">−</button>
+            <button class="action square" type="button" data-action="zoomin" aria-label="Zoom in">+</button>
+          </div>
+          <button class="action action-primary" type="button" data-action="shutter"><i class="icon i-camera" aria-hidden="true"></i>Take photo</button>
+          <button class="action" type="button" data-action="reload"><i class="icon i-reload" aria-hidden="true"></i>New roll</button>
+        </div>
+        <noscript><p class="help-copy">Enable JavaScript to explore, travel and take photographs.</p></noscript>
+      </section>
+
+      <aside class="field-notes" aria-label="Traveller and film">
+        <div class="traveller">
+          <p class="section-label"><span aria-hidden="true" class="rule-glyph"></span> Your companion</p>
+          <div class="companion">
+            <img src="ui/mira.png" width="76" height="76" alt="Pixel portrait of Mira in a rust scarf and green coat">
+            <div><h2>Mira</h2><p id="mira-status">Coast wanderer</p></div>
+          </div>
+          <blockquote id="story" aria-live="polite">Mira: The tide is low. Shall we take the camera out?</blockquote>
+          <div class="traveller-actions">
+            <button type="button" class="minor" data-action="talk"><i class="icon i-talk" aria-hidden="true"></i>Talk</button>
+            <button type="button" class="minor" data-action="pack"><i class="icon i-pack" aria-hidden="true"></i>Pack</button>
+          </div>
+        </div>
+        <div class="roll">
+          <p class="section-label"><i class="icon i-photo" aria-hidden="true"></i> Loaded film</p>
+          <p class="roll-numeric" id="film-count" aria-label="Remaining exposures">8 / 8</p>
+          <div class="perforations" aria-hidden="true"></div>
+          <p class="roll-note">Photographs develop in your journal.</p>
+        </div>
+        <details class="quick-help">
+          <summary>Field guide</summary>
+          <p>Tap a spot to walk there or use the arrow keys. Open the viewfinder with <kbd>C</kbd>, then drag to compose. Take a photo with <kbd>Space</kbd>.</p>
+        </details>
+      </aside>
+    </div>
+    <p id="toast" class="toast" role="status" aria-live="polite" hidden></p>
   </main>
-  <footer class="wrap">Xi’an Jiaotong-Liverpool University</footer>
+
+  <footer class="footer shell">
+    <p>An original pixel-art world by <a href="https://koreyoshie.github.io/">Han Che</a></p>
+    <p>Your journal stays in this browser.</p>
+  </footer>
+
+  <dialog id="map-dialog" class="sheet" aria-labelledby="map-heading">
+    <header class="sheet-head">
+      <div><p class="section-label">Coast district</p><h2 id="map-heading">Where to?</h2></div>
+      <button type="button" class="action square" data-action="close" aria-label="Close travel map">×</button>
+    </header>
+    <p class="help-copy map-mode" id="map-mode">Choose a place to visit.</p>
+    <div class="routes">
+      <button type="button" class="route route-station" data-destination="station"><i class="route-mark" aria-hidden="true"></i><span><strong>Juniper Halt</strong><small>Listen for the evening train.</small></span><span aria-hidden="true">→</span></button>
+      <button type="button" class="route route-coast" data-destination="coast"><i class="route-mark" aria-hidden="true"></i><span><strong>Saltlight Point</strong><small>Follow the path to the lighthouse.</small></span><span aria-hidden="true">→</span></button>
+      <button type="button" class="route route-rain" data-destination="rain"><i class="route-mark" aria-hidden="true"></i><span><strong>Lantern Corner</strong><small>Wait under the awning.</small></span><span aria-hidden="true">→</span></button>
+      <button type="button" class="route route-home" data-destination="home"><i class="route-mark" aria-hidden="true"></i><span><strong>Driftwood Loft</strong><small>Back above the tide line.</small></span><span aria-hidden="true">→</span></button>
+    </div>
+    <div class="light-tools" aria-label="Scene light">
+      <span>Light</span>
+      <button type="button" class="minor" data-light="dawn" aria-pressed="false">Dawn</button>
+      <button type="button" class="minor" data-light="day" aria-pressed="false">Day</button>
+      <button type="button" class="minor" data-light="dusk" aria-pressed="true">Dusk</button>
+    </div>
+  </dialog>
+
+  <dialog id="journal-dialog" class="sheet journal" aria-labelledby="journal-heading">
+    <header class="sheet-head">
+      <div><p class="section-label">Photographs & keepsakes</p><h2 id="journal-heading">Field journal</h2></div>
+      <button type="button" class="action square" data-action="close" aria-label="Close journal">×</button>
+    </header>
+    <div class="journal-intro">
+      <p id="journal-empty">No exposures yet. Take the camera somewhere with a little light.</p>
+      <button class="minor" type="button" data-action="reload"><i class="icon i-reload" aria-hidden="true"></i>Load a new roll</button>
+    </div>
+    <div id="photos" class="photos" aria-label="Developed photographs"></div>
+    <h3>Things Mira brought home</h3>
+    <ul id="souvenirs" class="souvenirs" aria-label="Souvenirs"></ul>
+    <ol id="entries" class="entries" aria-label="Travel notes" hidden></ol>
+  </dialog>
+
+  <dialog id="pack-dialog" class="sheet" aria-labelledby="pack-heading">
+    <header class="sheet-head">
+      <div><p class="section-label">For the road</p><h2 id="pack-heading">Mira’s bag</h2></div>
+      <button type="button" class="action square" data-action="close" aria-label="Close bag">×</button>
+    </header>
+    <p id="trip-note" class="help-copy">Small things change what Mira finds along the way.</p>
+    <div class="supplies" id="pack-list">
+      <button class="action" type="button" data-supply="tea" aria-pressed="false">Thermos of tea</button>
+      <button class="action" type="button" data-supply="scarf" aria-pressed="false">Spare scarf</button>
+      <button class="action" type="button" data-supply="oats" aria-pressed="false">Pocket oats</button>
+    </div>
+    <div class="sheet-footer">
+      <button class="action" type="button" data-action="send"><i class="icon i-pack" aria-hidden="true"></i>Send Mira ahead</button>
+      <button class="action action-primary" type="button" data-action="map">Travel together</button>
+    </div>
+  </dialog>
+
+  <dialog id="about-dialog" class="sheet" aria-labelledby="about-heading">
+    <header class="sheet-head">
+      <div><p class="section-label">A letter from the loft</p><h2 id="about-heading">About the work</h2></div>
+      <button type="button" class="action square" data-action="close" aria-label="Close about the work">×</button>
+    </header>
+    <div class="letter">
+      <p>I’m Han Che, a data science undergraduate who likes carrying a camera on slow walks. I made this coast so there would always be somewhere to go looking for the light.</p>
+      <p>Every exposure in the journal comes from the view you framed. You can save it as an image to keep away from the loft.</p>
+      <a href="https://koreyoshie.github.io/">Han Che’s homepage <span aria-hidden="true">↗</span></a>
+    </div>
+  </dialog>
 </body>
 </html>
